@@ -1,0 +1,130 @@
+<mvc:View
+  controllerName="zsdautobatchdetermination.controller.Sub"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:ndc="sap.ndc"
+  xmlns:t="sap.ui.table"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form">
+
+  <Page id="pageSub" showNavButton="true"  navButtonPress="_onNavBack" >
+
+    <!-- Main VBox to center content -->
+    <VBox alignItems="Center" justifyContent="Center" class="sapUiSmallMargin">
+
+      <!-- Gate Entry Details -->
+      
+      <Panel
+        id="idPanel1"
+        headerText="Gate Entry Details"
+        class="sapUiResponsiveMargin"
+        width="auto"
+        
+        >
+        <headerToolbar>
+    <Toolbar>
+      <Title text="Gate Entry Details" />
+      <ToolbarSpacer />
+      <Image src="Images/jindal.jpg" alt="Company Logo" width="120px" height="70px" />
+    </Toolbar>
+  </headerToolbar>
+
+        <!-- First Row -->
+        <FlexBox direction="Row" justifyContent="Start" alignItems="Start" wrap="Wrap" renderType="Div" class="sapUiTinyMargin">
+          <VBox class="sapUiTinyMargin">
+            <Label text="Delivery Number" design="Bold" class="TextStyle"/>
+            <Text id="idInpDeliveryNo" text="{GateEntryModel>/Delivery}" width="100px" />
+          </VBox>
+
+          <VBox class="sapUiTinyMargin">
+            <Label text="Delivery Item" design="Bold" class="TextStyle"/>
+            <Text id="idInpDeliveryLineItem" text="{GateEntryModel>/DeliveryItem}" width="100px" />
+          </VBox>
+
+          <VBox class="sapUiTinyMargin">
+            <Label text="Material Number" design="Bold" class="TextStyle"/>
+            <Text id="idInpMaterl" text="{GateEntryModel>/Material}" width="100px" />
+          </VBox>
+
+          <VBox class="sapUiTinyMargin">
+            <Label text="Item Qty" design="Bold" class="TextStyle"/>
+            <Text id="idInpDeliveryItemQty" text="{GateEntryModel>/itemOrderQty}" width="100px" />
+          </VBox>
+        </FlexBox>
+
+        <!-- Second Row -->
+        <FlexBox direction="Row" justifyContent="Start" alignItems="Center" wrap="Wrap" renderType="Bare" class="sapUiTinyMargin">
+          <VBox class="sapUiTinyMargin">
+            <Label text="Batch" design="Bold" class="TextStyle" />
+            <Input id="idInpBatch" value="{GateEntryModel>/Batch}" width="150px" editable="true" showValueHelp="true" valueHelpRequest="BatchvalueHelp" />
+          </VBox>
+
+          <Button
+            type="Success"
+            press="onAddBatch"
+            text="Add Batch"
+            icon="sap-icon://add"
+            class="btnTop" />
+
+          <ndc:BarcodeScannerButton
+            id="sampleBarcodeScannerButton"
+            scanSuccess="onScanSuccess"
+            scanError=".onScanError"
+            scanCancel=".onScanCancel"
+            class="btnTop btnLeft" />
+        </FlexBox>
+      </Panel>
+
+      <!-- Delivery Item Details Panel -->
+      <Panel
+        id="idPanelTable"
+        headerText="Delivery Item Details"
+        class="sapUiResponsiveMargin sapUiTinyMarginTop"
+        width="auto">
+
+        <t:Table
+          id="idTable"
+          selectionMode="None"
+          visible="true"
+          rows="{DeliveyItemModel>/results}"
+          visibleRowCount="12"
+          width="30rem">
+
+          <t:columns>
+            <t:Column id="idColBatch" width="11rem">
+              <Label text="Batch" />
+              <t:template>
+                <Text text="{DeliveyItemModel>Batch}" />
+              </t:template>
+            </t:Column>
+
+            <t:Column id="idColOrdQty" width="8rem">
+              <Label text="Ord.Qty" />
+              <t:template>
+                <Input  value="{DeliveyItemModel>OrderQuantity}" />
+              </t:template>
+            </t:Column>
+
+            <t:Column id="onDelete" width="11rem">
+              <Label text="Addition / Deletion" />
+              <t:template>
+                <Button text="Remove" press="onDeleteRow" type="Reject"/>
+              </t:template>
+            </t:Column>
+          </t:columns>
+        </t:Table>
+
+        <!-- Complete Loading button placed below table -->
+        <HBox justifyContent="End" class="sapUiTinyMarginTop">
+           <Button id="idgoto5" type="Accept" text="Save Draft" press="onSaveDraft" class="btnRight" />
+           <Button id="idgoto1" type="Accept" text="Previous Line" press="onGoToPreviousLineItem" class="btnRight" />
+           <Button id="idgoto" type="Accept" text="Next Line" press="onGoToNextLineItem" class="btnRight" />
+           <Button id="idBack" type="Success" text="Complete Loading" press="onCompleteLoading" />
+        </HBox>
+
+      </Panel>
+    </VBox>
+
+  </Page>
+</mvc:View>

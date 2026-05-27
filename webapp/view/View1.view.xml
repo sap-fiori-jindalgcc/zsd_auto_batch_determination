@@ -1,0 +1,76 @@
+<mvc:View controllerName="zsdautobatchdetermination.controller.View1"
+   xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" showHeader="false" class="custImage">
+        <VBox id="idVbox1" height="100%">
+             <VBox id="idVbox2" class="CustMargin" >
+                <Button id="idBtn1" text="Gate Entry"   icon="sap-icon://approvals" width="200px" press="_onGateInPress"  class="custHover btnClass " type="Transparent" />
+                <Button id="idBtn2" text="Draft"    icon="sap-icon://edit"      width="200px" press="_onDraft"  class="custHover btnClass " type="Transparent"/>
+                <!-- <Button id="idBtn4" text="Display"   icon="sap-icon://show"      width="200px" press="_onDisplayPress" class="custHover btnClass " type="Transparent"/>
+                <Button id="idBtn5" text="Delete"    icon="sap-icon://delete"    width="200px" press="_onDeletePress"  class="custHover btnClass"  type="Transparent"/>   -->
+            </VBox>
+    </VBox>
+
+     <Dialog id="idDialog" title="Enter Details" type="Standard" contentWidth="30%">
+        <VBox id="idDigVbox1" alignItems="Center"
+                              justifyContent="Center"
+                              direction="Column"
+                              fitContainer="true"
+                              height="30vh">
+
+        <HBox id="idDigHbox1" >
+        <Label id="idLabGateEntryNo" labelFor="idInpGateEntryNo" text="Gate Entry Number" width="160px" class="dialog"/>
+        <Input id="idInpGateEntryNo" width="160px" class="dialog" showSuggestion="true" 
+                                                                  showValueHelp="true"
+                                                                  valueHelpRequest="GateEntryNoValueHelp"  
+                                                                  value="{FormModel>/Gateentryno}"   />
+        </HBox>
+
+        <HBox id="idDigHbox6" >
+        <Label id="idLabVehicle" labelFor="idInpGateEntryYear" text="Vehicle Number" width="160px" class="dialog" />
+        <Input id="idLabVehicleNumber"  width="160px" class="dialog" value="{FormModel>/Vehicleno}"  change="onVehiclenoChange"/>
+        </HBox>
+
+        <HBox id="idDigHbox7" >
+        <Label id="idLabDelivery" labelFor="idInpGateEntryYear" text="Delivery Number" width="160px" class="dialog" />
+        <Input id="idLabDeliveryNumber"  width="160px" class="dialog" value="{FormModel>/Vbeln}" valueHelpRequest="DeliveryNoValueHelp"  showValueHelp="true"/>
+        </HBox>
+
+
+        <!-- <HBox id="idDigHbox2" >
+        <Label id="idLabGateEntryYear" labelFor="idInpGateEntryYear" text="Gate Entry Year" width="160px" class="dialog" />
+        <Input id="idInpGateEntryYear"  width="160px" class="dialog" value="{FormModel>/GateEntryYear}"/>
+        </HBox>
+
+        <HBox id="idDigHbox3" >
+        <Label id="idLabGateEntryCC" labelFor="idInpGateEntryCC" text="Company Code" width="160px" class="dialog" />
+        <Input id="idInpGateEntryCC" width="160px" class="dialog"  value="{FormModel>/CompanyCode}"/>
+        </HBox>
+
+        <HBox id="idDigHbox4" >
+        <Label id="idLabGateEntryPlant" labelFor="idInpGateEntryPlant" text="Plant" width="160px" class="dialog" />
+        <Input id="idInpGateEntryPlant" width="160px" class="dialog" value="{FormModel>/Plant}" />
+        </HBox>
+
+        <HBox id="idDigHbox5" >
+        <Label id="idLabGateEntryDate" labelFor="idDPGateEntryDate" text="Gate Entry Date" width="160px" class="dialog" />
+         <DatePicker id="idDPGateEntryDate" 
+                                placeholder="Gate Entry Date" 
+                                change="handleChange" 
+                                width="160px" 
+                                valueFormat="yyyy-MM-dd" 
+                                displayFormat="dd.MM.yyyy"
+                                value="{FormModel>/InDate}"/> -->
+        <!-- </HBox> -->
+        </VBox>
+        <buttons>
+            <Button id="startLoading" text="Start Loading" press="onStartLoading" type="Emphasized" icon="sap-icon://bus-public-transport" visible="{viewModel>/StartLoading}"></Button>
+            <Button id="idSubmit" text="Verify" press="_onSubmit" type="Success" icon="sap-icon://verified"  ></Button>
+            <Button id="idCancel" text="Cancel" press="_onCancel" type="Emphasized" ></Button>
+        </buttons>
+    </Dialog>
+    <content>
+    </content>
+
+    </Page>
+</mvc:View>

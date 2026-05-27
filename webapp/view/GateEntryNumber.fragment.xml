@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <SelectDialog id="_IDGenSelectDialog15" title="Gate Entry Number" growingThreshold="20" liveChange="" search="GateEntrySearch" 
+        confirm="GateEntryValueHelpConfirm" items="{GateModel>/results}" multiSelect="false">
+        <customData>
+            <core:CustomData key="selectedPropertyPath" value="{GateModel>Gateentryno}" writeToDom="false"/>
+        </customData>        
+        <items>
+            <StandardListItem id="_IDGenStandardListItem15" title="{GateModel>Gateentryno}"  infoState="None"/>
+        </items>
+    </SelectDialog>
+</core:FragmentDefinition>

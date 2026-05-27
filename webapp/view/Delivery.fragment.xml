@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <SelectDialog id="_IDGenSelectDialog16" title="Delivery Number" growingThreshold="20" liveChange="" search="DeliverySearchHelp" 
+        confirm="DeliveryValueHelpConfirm" items="{DeliveryModel>/results}" multiSelect="false">
+        <customData>
+            <core:CustomData key="selectedPropertyPath" value="{DeliveryModel>Vbeln}" writeToDom="false"/>
+        </customData>        
+        <items>
+            <StandardListItem id="_IDGenStandardListItem16" title="{DeliveryModel>Vbeln}"  infoState="None"/>
+        </items>
+    </SelectDialog>
+</core:FragmentDefinition>

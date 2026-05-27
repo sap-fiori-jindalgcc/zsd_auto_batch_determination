@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <SelectDialog id="_IDGenSelectDialog18" title="Batch" growingThreshold="20" liveChange="" search="BatchSearchHelp" 
+        confirm="BatchValueHelpConfirm" items="{BatchModel>/results}" multiSelect="false">
+        <customData>
+            <core:CustomData key="selectedPropertyPath" value="{BatchModel>Batch}" writeToDom="false"/>
+        </customData>        
+        <items>
+            <StandardListItem id="_IDGenStandardListItem18" title="{BatchModel>Batch}"  infoState="None"/>
+        </items>
+    </SelectDialog>
+</core:FragmentDefinition>
